@@ -7,15 +7,15 @@ const commentsInput = document.getElementById('user-comments');
 const display = document.getElementById('feedback-display');
 
 // Character count code
-function addCounter(inputE1) {
+function addCounter(inputEl) {
     const counter = document.createElement('small');
     counter.style.display = 'block';
     counter.style.marginTop = '4px';
     counter.style.color = "#000000ff"
-    inputE1.insertAdjacentElement('afterend', counter);
-    
-    const update = () => (counter.textContent = `${inputE1.value.length} characters`);
-    inputE1.addEventListener('input', update);
+    inputEl.insertAdjacentElement('afterend', counter);
+  
+    const update = () => (counter.textContent = `${inputEl.value.length} characters`);
+    inputEl.addEventListener('input', update);
     update(); 
     
 }; 
@@ -34,7 +34,7 @@ tooltip.style.pointerEvents = 'none';
 document.body.appendChild(tooltip);
 
 function labelFor(el) {
-    const lbl = document.querySelector(`Label[for=${el.id}]`);
+    const lbl = document.querySelector(`label[for=${el.id}]`);
     return lbl ? lbl.textContent.trim() : (el.placeholder || "Field");
 }
 
@@ -53,15 +53,45 @@ function labelFor(el) {
         }
         });
     });
+
+// Validate entry 
+form.addEventListener('submit', (e) => {
+    e.preventDefault(); //prevents reload 
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+// Show feedback on the page
+    const card = document.createElement("div");
+    card.style.border = "1px solid #ddd";
+    card.style.borderRadius = "8px";
+    card.style.padding ='10px';
+    card.style.marginTop = '10px';
+    card.innerHTML = `
+    <strong>${nameInput.value.trim()}</strong>
+    <div style="font-size:12px;color:#555">${emailInput.value.trim()}</div>
+    <p style="margin-top:6px">${commentsInput.value.trim()}</p>
+    <div style="font-size:11px;color:#777;margin-top:6px">${new Date().toLocaleString()}</div>
+    `;
+    display.appendChild(card);
+
+// Reset form + refresh counters
+    form.reset();
+    nameInput.dispatchEvent(new Event('input'));
+    emailInput.dispatchEvent(new Event('input'));
+    commentsInput.dispatchEvent(new Event('input'));
+});
+
+// Keeps clicks in the form from bubbling out
 // Code goes here
 
 
-//code during class 10/15
-//dynamically add user response to the DOM
-const entry = document.createElement('div');
-entry.textContent("Feedback received!");
-document.getElementById("feedback-display").appendChild(entry);
+// //code during class 10/15
+// //dynamically add user response to the DOM
+// const entry = document.createElement('div');
+// entry.textContent("Feedback received!");
+// document.getElementById("feedback-display").appendChild(entry);
 
-//this doesnt work
-document.querySelector("#submit-btn").addEventListener("click", () => {
-    alert("Submitted")}); //this doesnt work 
+// //this doesnt work
+// document.querySelector("#submit-btn").addEventListener("click", () => {
+//     alert("Submitted")}); //this doesnt work 
