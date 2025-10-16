@@ -6,12 +6,13 @@ const emailInput = document.getElementById('user-email');
 const commentsInput = document.getElementById('user-comments');
 const display = document.getElementById('feedback-display');
 
+console.log('cp_1.js loaded', { form, nameInput, emailInput, commentsInput, display });
 // Character count code
 function addCounter(inputEl) {
     const counter = document.createElement('small');
     counter.style.display = 'block';
     counter.style.marginTop = '4px';
-    counter.style.color = "#000000ff"
+    counter.style.color = "#000"
     inputEl.insertAdjacentElement('afterend', counter);
   
     const update = () => (counter.textContent = `${inputEl.value.length} characters`);
@@ -34,7 +35,7 @@ tooltip.style.pointerEvents = 'none';
 document.body.appendChild(tooltip);
 
 function labelFor(el) {
-    const lbl = document.querySelector(`label[for=${el.id}]`);
+    const lbl = document.querySelector(`label[for="${el.id}"]`);
     return lbl ? lbl.textContent.trim() : (el.placeholder || "Field");
 }
 
@@ -56,6 +57,7 @@ function labelFor(el) {
 
 // Validate entry 
 form.addEventListener('submit', (e) => {
+    e.stopPropagation(); //stops bubbling
     e.preventDefault(); //prevents reload 
     if (!form.checkValidity()) {
         form.reportValidity();
@@ -82,6 +84,10 @@ form.addEventListener('submit', (e) => {
     commentsInput.dispatchEvent(new Event('input'));
 });
 
-// Keeps clicks in the form from bubbling out
 
+ document.addEventListener('click', (e) => {
+  // If the click happened anywhere inside the form, do nothing:
+  if (e.target.closest('#feedback-form')) return;
+  console.log('Background clicked (outside the form)'); // test
+});
 // Code goes here

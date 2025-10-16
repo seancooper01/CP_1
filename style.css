@@ -1,0 +1,100 @@
+/* Reset / base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f7f8fa;
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Page wrapper */
+#contact-form {
+  max-width: 520px;
+  margin: 40px auto;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* Headings */
+#contact-form h1 {
+  font-size: 28px;
+  margin-bottom: 6px;
+  color: #2b2b2b;
+  text-align: center;
+}
+#contact-form h2 {
+  font-size: 18px;
+  margin-bottom: 18px;
+  color: #666;
+  text-align: center;
+}
+
+/* Form */
+#feedback-form label {
+  display: block;
+  font-weight: 600;
+  color: #444;
+  margin: 12px 0 6px;
+}
+#feedback-form input,
+#feedback-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cfcfcf;
+  border-radius: 8px;
+  font-size: 16px;
+  background: #fff;
+  transition: border-color .2s ease, box-shadow .2s ease;
+  margin-bottom: 8px; /* replaces <br> spacing */
+}
+#feedback-form input:focus,
+#feedback-form textarea:focus {
+  border-color: #7b1fa2;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(123,31,162,0.15);
+}
+
+/* Submit button */
+#submit-btn {
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #7b1fa2;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+  margin-top: 8px;
+}
+#submit-btn:hover {
+  background: #8d37b5;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Feedback list */
+#feedback-display {
+  margin-top: 22px;
+}
+#feedback-display > div {
+  background: #ffffff;
+  border-left: 5px solid #7b1fa2;
+  padding: 12px 14px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  margin-bottom: 12px;
+}
+
+/* Char counter (small tags inserted by JS) */
+#feedback-form small {
+  display: block;
+  margin-top: 4px;
+  color: #666;
+  font-size: 12px;
+}
