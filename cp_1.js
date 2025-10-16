@@ -83,15 +83,5 @@ form.addEventListener('submit', (e) => {
 });
 
 // Keeps clicks in the form from bubbling out
+
 // Code goes here
-
-
-// //code during class 10/15
-// //dynamically add user response to the DOM
-// const entry = document.createElement('div');
-// entry.textContent("Feedback received!");
-// document.getElementById("feedback-display").appendChild(entry);
-
-// //this doesnt work
-// document.querySelector("#submit-btn").addEventListener("click", () => {
-//     alert("Submitted")}); //this doesnt work 
