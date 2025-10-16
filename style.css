@@ -1,4 +1,4 @@
-/* Reset / base */
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
@@ -9,7 +9,7 @@ body {
   min-height: 100vh;
 }
 
-/* Page wrapper */
+
 #contact-form {
   max-width: 520px;
   margin: 40px auto;
@@ -19,7 +19,7 @@ body {
   box-shadow: 0 6px 20px rgba(0,0,0,0.08);
 }
 
-/* Headings */
+
 #contact-form h1 {
   font-size: 28px;
   margin-bottom: 6px;
@@ -33,7 +33,7 @@ body {
   text-align: center;
 }
 
-/* Form */
+
 #feedback-form label {
   display: block;
   font-weight: 600;
@@ -49,7 +49,7 @@ body {
   font-size: 16px;
   background: #fff;
   transition: border-color .2s ease, box-shadow .2s ease;
-  margin-bottom: 8px; /* replaces <br> spacing */
+  margin-bottom: 8px; 
 }
 #feedback-form input:focus,
 #feedback-form textarea:focus {
@@ -58,7 +58,7 @@ body {
   box-shadow: 0 0 0 3px rgba(123,31,162,0.15);
 }
 
-/* Submit button */
+
 #submit-btn {
   width: 100%;
   padding: 12px 14px;
@@ -78,7 +78,7 @@ body {
   box-shadow: 0 8px 20px rgba(0,0,0,0.08);
 }
 
-/* Feedback list */
+
 #feedback-display {
   margin-top: 22px;
 }
@@ -91,7 +91,7 @@ body {
   margin-bottom: 12px;
 }
 
-/* Char counter (small tags inserted by JS) */
+
 #feedback-form small {
   display: block;
   margin-top: 4px;
